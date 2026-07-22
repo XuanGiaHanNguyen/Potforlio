@@ -31,7 +31,6 @@ export default function App() {
     { title: "Projects", level: 1 },
     { title: "ToastTutor", level: 2 },
     { title: "Parking Allocation Simulator", level: 2 },
-    { title: "Publications", level: 1 },
     { title: "Technical Skills", level: 1 },
     { title: "Contact", level: 1 },
   ];
