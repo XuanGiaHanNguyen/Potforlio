@@ -20,6 +20,11 @@ export function WikiSidebar() {
             </a>
           </li>
           <li>
+            <a href="#publications" className="text-[#0645ad] hover:underline">
+              Publications
+            </a>
+          </li>
+          <li>
             <a
               href="#technical-skills"
               className="text-[#0645ad] hover:underline"
