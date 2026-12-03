@@ -8,6 +8,19 @@ interface WikiTableOfContentsProps {
 }
 
 export function WikiTableOfContents({ items }: WikiTableOfContentsProps) {
+  // Build hierarchical numbers like "2", "2.1", "2.2"
+  let section = 0;
+  let subsection = 0;
+  const numbers = items.map((item) => {
+    if (item.level === 1) {
+      section += 1;
+      subsection = 0;
+      return `${section}`;
+    }
+    subsection += 1;
+    return `${section}.${subsection}`;
+  });
+
   return (
     <div className="border border-[#a2a9b1] bg-[#f8f9fa] p-4 mb-6 inline-block">
       <div className="font-semibold mb-2">Contents</div>
@@ -18,7 +31,7 @@ export function WikiTableOfContents({ items }: WikiTableOfContentsProps) {
               href={`#${item.title.toLowerCase().replace(/\s+/g, "-")}`}
               className="text-[#0645ad] hover:underline"
             >
-              {item.level === 1 && `${index + 1} `}
+              {`${numbers[index]} `}
               {item.title}
             </a>
           </li>
